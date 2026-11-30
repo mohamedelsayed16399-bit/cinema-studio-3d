@@ -1,0 +1,12 @@
+{
+  "name": "استوديو السينما ٣D — اصنع فيلمك القصير",
+  "short_name": "استوديو السينما",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": []
+}
