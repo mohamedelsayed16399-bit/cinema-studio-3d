@@ -8,6 +8,10 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="description" content="استوديو السينما ٣D — اصنع فيلمك القصير في المتصفح.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="modulepreload" href="app.js?v=58">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -99,8 +103,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   #tl-canvas-holder{height:78px;}
 }
 </style>
+<style>/* muse sim-fix #2: loading screen (pure CSS, no external assets) */
+#muse-loader{position:fixed;inset:0;z-index:99999;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:20px}
+#muse-loader .muse-spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#ffd35a;animation:muse-spin .9s linear infinite}
+#muse-loader .muse-t{font-size:18px;font-weight:700}
+#muse-loader .muse-s{font-size:13px;opacity:.75}
+@keyframes muse-spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
+<div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
+<script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};addEventListener('load',function(){setTimeout(window.__museHideLoader,400)});setTimeout(window.__museHideLoader,20000);</script>
+
 <div id="app">
   <div id="topbar">
     <div class="logo">🎬 استوديو السينما <small>اصنع فيلمك ٣D</small></div>
