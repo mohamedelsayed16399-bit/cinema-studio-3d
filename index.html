@@ -110,7 +110,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #muse-loader .muse-s{font-size:13px;opacity:.75}
 @keyframes muse-spin{to{transform:rotate(360deg)}}
 </style>
-</head>
+<style>/* simfix-2026-12-06 tap targets: min touch size 40x40px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:40px;min-width:40px}
+</style></head>
 <body>
 <div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
 <script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};addEventListener('load',function(){setTimeout(window.__museHideLoader,400)});setTimeout(window.__museHideLoader,20000);</script>
