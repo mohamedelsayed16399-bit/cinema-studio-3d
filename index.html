@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="modulepreload" href="app.js?v=58">
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -110,9 +108,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #muse-loader .muse-s{font-size:13px;opacity:.75}
 @keyframes muse-spin{to{transform:rotate(360deg)}}
 </style>
-<style>/* simfix-2026-12-06 tap targets: min touch size 40x40px (simulation #5) */
-button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:40px;min-width:40px}
-</style></head>
+</head>
 <body>
 <div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
 <script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};addEventListener('load',function(){setTimeout(window.__museHideLoader,400)});setTimeout(window.__museHideLoader,20000);</script>
