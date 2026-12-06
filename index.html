@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="modulepreload" href="app.js?v=58">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/OutputPass.js">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -113,7 +120,7 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 </style></head>
 <body>
 <div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
-<script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};addEventListener('load',function(){setTimeout(window.__museHideLoader,400)});setTimeout(window.__museHideLoader,20000);</script>
+<script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};setTimeout(window.__museHideLoader,30000);</script>
 
 <div id="app">
   <div id="topbar">
@@ -174,7 +181,12 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="app.js?v=58"></script>
+<script type="module">
+import('./app.js?v=58').then(function(){ if (window.__museHideLoader) window.__museHideLoader(); }).catch(function(){
+  var t=document.querySelector('#muse-loader .muse-t'); if(t)t.textContent='حصلت مشكلة في التحميل — اتأكد من النت وحدّث الصفحة';
+  var s=document.querySelector('#muse-loader .muse-spin'); if(s)s.style.display='none';
+});
+</script>
 
 <!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
