@@ -1487,7 +1487,7 @@ export function toast(msg) {
 }
 export function select(id) { S.selected = id; renderPanel(); drawTimeline(); }
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 
 function renderPanel() {
@@ -2037,7 +2037,7 @@ function doExportStart(exW, exH, withAudio) {
 function overlay(show, title, text, btns) {
   const ov = document.getElementById('overlay'), box = document.getElementById('overlay-box');
   if (!show) { ov.classList.remove('on'); return; }
-  box.innerHTML = (title ? `<div class="spinner"></div><h2>${title}</h2>` : '') + (text ? `<p>${text}</p>` : '');
+  box.innerHTML = (title ? `<div class="spinner"></div><h2>${esc(title)}</h2>` : '') + (text ? `<p>${esc(text)}</p>` : '');
   if (btns) {
     const row = document.createElement('div'); row.className = 'row';
     btns.forEach(b => {
