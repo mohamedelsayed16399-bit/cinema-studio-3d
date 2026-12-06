@@ -3552,6 +3552,62 @@ function buildDemoSpace() {
   seek(0); applySun();
 }
 
+function buildDemoBalloon() {
+  clearAll();
+  S.filmDur = 26; S.title = 'رحلة المنطاد';
+  S.groundColor = 0xb8a888; applyGround();
+  addProp('balloon', 0, -6, 1.3);
+  addProp('house', -16, -18, 1.1); addProp('house', 18, -22, 1.3); addProp('house', 10, 12, 1);
+  addProp('mosque', -26, -30, 1.2);
+  addProp('palm', -8, 4, 1.1); addProp('palm', 9, 2, 1); addProp('palm', -14, -10, 1.2);
+  addProp('lantern', 4, -2); addProp('lantern', -4, -2);
+  addProp('bench', 6, 6); addProp('bench', -6, 8);
+  const cap = addCharacter('القبطان', { shirt: 0x8a5a2a, pants: 0x3a3a4a, skin: 0xc98f5e, hair: 0x2a2a2a }, -6, 8);
+  const kid = addCharacter('الولد', { shirt: 0xd64545, pants: 0x2a4a7a, skin: 0xd9a06a, hair: 0x1a1a1a }, 8, 10);
+  cap.track.actions.push({ type: 'walk', t0: 0.5, t1: 4.5, fx: -6, fz: 8, tx: -2, tz: -3 });
+  cap.track.actions.push({ type: 'gesture', name: 'point', time: 5, dur: 2.2 });
+  cap.track.actions.push({ type: 'walk', t0: 7.5, t1: 10, fx: -2, fz: -3, tx: 0, tz: -5 });
+  cap.track.actions.push({ type: 'gesture', name: 'float', time: 11, dur: 6 });
+  cap.track.actions.push({ type: 'gesture', name: 'wave', time: 18, dur: 2.5 });
+  cap.track.actions.push({ type: 'gesture', name: 'float', time: 21, dur: 5 });
+  kid.track.actions.push({ type: 'walk', t0: 1, t1: 5.5, fx: 8, fz: 10, tx: 2, tz: -2 });
+  kid.track.actions.push({ type: 'gesture', name: 'jump', time: 6, dur: 2 });
+  kid.track.actions.push({ type: 'walk', t0: 8, t1: 10.5, fx: 2, fz: -2, tx: 0.5, tz: -4.5 });
+  kid.track.actions.push({ type: 'gesture', name: 'cheer', time: 11.5, dur: 2.5 });
+  kid.track.actions.push({ type: 'gesture', name: 'float', time: 14.5, dur: 6 });
+  kid.track.actions.push({ type: 'gesture', name: 'point', time: 21, dur: 2.5 });
+  kid.track.actions.push({ type: 'gesture', name: 'clap', time: 24, dur: 2 });
+  pinWalks(cap); pinWalks(kid);
+  const sh1 = addShot('الاستعداد للإقلاع', 0, 10); sh1.transition = 'fade';
+  shotKey(sh1, 0, [-14, 3.5, 12], [0, 2, -5], 50, null);
+  shotKey(sh1, 10, [-6, 2.2, 4], [0, 2, -5], 44, cap.id);
+  const sh2 = addShot('الإقلاع', 10, 18); sh2.transition = 'fade';
+  shotKey(sh2, 10, [5, 2, 3], [0, 2.5, -5], 46, null);
+  shotKey(sh2, 18, [10, 7, 8], [0, 6, -6], 52, null);
+  const sh3 = addShot('فوق المدينة', 18, 26); sh3.transition = 'fade'; sh3.shake = 0;
+  shotKey(sh3, 18, [-12, 10, 6], [0, 6, -8], 56, null);
+  shotKey(sh3, 26, [16, 14, -2], [-8, 8, -24], 60, null);
+  S.music.mood = 'calm';
+  S.sfx = [
+    { id: genId(), time: 0.4, type: 'chirp' }, { id: genId(), time: 5.2, type: 'bell' },
+    { id: genId(), time: 10.2, type: 'whoosh' }, { id: genId(), time: 11.6, type: 'crowd' },
+    { id: genId(), time: 15, type: 'wind' }, { id: genId(), time: 21.5, type: 'magic' },
+  ];
+  S.texts = [
+    { id: genId(), time: 0.4, dur: 2.8, text: 'رحلة المنطاد', style: 'card', color: '#f0a060' },
+    { id: genId(), time: 23.5, dur: 2.4, text: 'المدينة من فوق أجمل', style: 'title', color: '#e8ecf2' },
+  ];
+  S.bubbles = [
+    { id: genId(), objId: kid.id, time: 6.2, dur: 2.4, text: 'يلا بينا نطير!' },
+    { id: genId(), objId: cap.id, time: 11.2, dur: 2.6, text: 'امسك كويس… بنقلع!' },
+    { id: genId(), objId: kid.id, time: 21.2, dur: 2.4, text: 'شايف بيتنا من هنا!' },
+  ];
+  S.weather = 'none';
+  S.sun.tod = 0.3; S.sun.intensity = 2.2; S.ambient = 0.9;
+  addSpot({ pos: [0, 12, 8], color: 0xffe0b8, intensity: 70, target: [0, 2, -5] });
+  seek(0); applySun();
+}
+
 // ---------- معرض القوالب (جولة ٢٧) ----------
 const GALLERY = [
   { e: '🏜️', n: 'لقاء عند الأهرام', d: 'لقاء درامي قدّام الأهرام وقت الغروب', f: () => buildDemo(), c: ['مصر', 'دراما'], g: ['#e8a24a', '#7a3a1a'] },
@@ -3573,6 +3629,7 @@ const GALLERY = [
   { e: '🧺', n: 'سوق الجمعة', d: 'زحمة وبياعين وتوك توك بيعدي جنبك', f: () => buildDemoSouk(), c: ['مصر', 'بهجة'], g: ['#e0a040', '#6a4a2a'] },
   { e: '⚓', n: 'فجر المرسى', d: 'مراكب الصيادين تبحر مع شروق الشمس', f: () => buildDemoHarbor(), c: ['مصر', 'دراما'], g: ['#2a78a8', '#f0b070'] },
   { e: '⛲', n: 'ميدان المدينة', d: 'نافورة وأتوبيس وصباح جديد', f: () => buildDemoSquare(), c: ['مصر', 'بهجة'], g: ['#7fb8e8', '#9a9488'] },
+  { e: '🎈', n: 'رحلة المنطاد', d: 'إقلاع بالمنطاد فوق المدينة وقت الصبح', f: () => buildDemoBalloon(), c: ['خيال', 'بهجة'], g: ['#f0a060', '#7fb8e8'] },
 ];
 function openGallery() {
   let m = document.getElementById('gallery-modal');
