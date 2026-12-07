@@ -2071,7 +2071,7 @@ document.getElementById('btn-demo').onclick = () => {
   toast('مشهد جاهز: «لقاء عند الأهرام» — اضغط تشغيل ▶');
 };
 document.getElementById('btn-export').onclick = exportFilm;
-document.getElementById('btn-save').onclick = () => { localStorage.setItem(LS_KEY, serialize()); toast('تم الحفظ 💾'); };
+document.getElementById('btn-save').onclick = () => { try { localStorage.setItem(LS_KEY, serialize()); toast('تم الحفظ 💾'); } catch (e) { toast('تعذّر الحفظ — التخزين محظور ⚠️'); } };
 document.getElementById('btn-savejson').onclick = () => {
   const blob = new Blob([serialize()], { type: 'application/json' });
   const a = document.createElement('a');
@@ -2152,7 +2152,7 @@ document.getElementById('btn-share').onclick = async () => {
 // ---------- إقلاع ----------
 (async function boot() {
   const fromLink = await filmFromHash();
-  const saved = fromLink ? null : localStorage.getItem(LS_KEY);
+  let saved = null; try { saved = fromLink ? null : localStorage.getItem(LS_KEY); } catch (e) {}
   if (saved) {
     try {
       deserialize(saved);
@@ -2168,14 +2168,15 @@ document.getElementById('btn-share').onclick = async () => {
   requestAnimationFrame(animate);
   setTimeout(() => document.getElementById('viewport-hint').style.opacity = 0, 6000);
   if (fromLink) toast('اتحمّل فيلم من رابط مشاركة 🎬');
-  if (!localStorage.getItem('cinema3d-seen-intro')) {
+  let seenIntro = false; try { seenIntro = !!localStorage.getItem('cinema3d-seen-intro'); } catch (e) {}
+  if (!seenIntro) {
     setTimeout(() => {
       overlay(true, 'أهلًا بيك في الاستوديو! 🎬', 'ثلاث خطوات وعملت فيلمك الأول:', [
         { t: '1️⃣ ابدأ من قالب جاهز', fn: () => { overlay(false); document.getElementById('btn-demo').click(); } },
         { t: '2️⃣ هبني من الصفر بنفسي', fn: () => { overlay(false); toast('أضف ممثلين وديكور من لوحة المشهد ➕'); } },
         { t: '⏭ تخطّي', fn: () => overlay(false) },
       ]);
-      localStorage.setItem('cinema3d-seen-intro', '1');
+      try { localStorage.setItem('cinema3d-seen-intro', '1'); } catch (e) {}
     }, 1200);
   }
 })();

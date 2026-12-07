@@ -1,6 +1,6 @@
 // Service worker — cinema-studio-3d (local fix 2026-12-06; static-checked, not runtime-tested)
 // Shell cache cinema-studio-3d-v4 + dedicated CDN runtime cache preserved on activate.
-const CACHE = 'cinema-studio-3d-v9';
+const CACHE = 'cinema-studio-3d-v10';
 const CDN_CACHE = 'cinema-studio-3d-cdn-v1';
 const CORE = ['./', './index.html', './app.js'];
 const CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
