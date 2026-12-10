@@ -72,10 +72,23 @@ export const GRADES = [[0, 'بدون 🎞️'], [1, 'سيبيا كلاسيك �
 
 // ---------- renderer / scene ----------
 const canvas = document.getElementById('c3d');
-export const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const LOWMEM = ((navigator.deviceMemory && navigator.deviceMemory <= 4) || Math.min(innerWidth, innerHeight) < 560);
+const DPR_MAX = Math.min(devicePixelRatio || 1, 1.5);
+const QDPR = [Math.min(DPR_MAX, 1.4), Math.min(DPR_MAX, 1.2), 1, .85];
+let QL = -1, qCool = 0, qFr = 0, qT = 0, qGood = 0;
+export const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOWMEM, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(QDPR[0]);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+export function applyQuality(l) {
+  if (l === QL) return; QL = l;
+  renderer.setPixelRatio(QDPR[l]);
+  const sh = (l === 0);
+  renderer.shadowMap.enabled = sh;
+  scene.traverse(o => { if (o.isMesh && o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) m.needsUpdate = true; } });
+  if (typeof composer !== 'undefined' && composer) composer.setPixelRatio(QDPR[l]);
+  if (typeof resize === 'function') resize();
+}
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -1240,7 +1253,17 @@ function applyTime(t) {
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  const rdt = (now - lastFrame) / 1000;
   lastFrame = now;
+  qFr++; qT += rdt; qCool -= rdt;
+  if (qT >= 1) {
+    const fps = qFr / qT; qFr = 0; qT = 0;
+    if (!document.hidden && !window.__noAdapt && qCool <= 0) {
+      if (fps < 28 && QL < 3) { applyQuality(QL + 1); qGood = 0; qCool = 3; }
+      else if (fps > 52) { qGood++; if (qGood >= 3 && QL > 0) { applyQuality(QL - 1); qGood = 0; qCool = 3; } }
+      else qGood = 0;
+    }
+  }
   if (S.playing) {
     const prev = S.time;
     { const shs = activeShot(S.time); applyTime(S.time + dt * shotSpeed(shs)); }
@@ -3856,7 +3879,6 @@ function checkShotMood() {
     }
   }
 }
-
 
 
 
