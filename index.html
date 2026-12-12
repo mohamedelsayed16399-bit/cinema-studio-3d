@@ -213,5 +213,30 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
   </ul>
 </div>
 <script src="./install.js" defer></script>
+<style>
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+#sfade{position:fixed;left:0;right:0;bottom:0;height:34px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .18s}
+#sfade.on{opacity:1}
+</style>
+<script>
+(function(){
+var f=document.createElement("div");f.id="sfade";document.body.appendChild(f);var cur=null;
+function full(el){var r=el.getBoundingClientRect();return r.width>=innerWidth-2&&r.height>=innerHeight-2;}
+function bg(el){var e=el;while(e&&e!==document.documentElement){var c=getComputedStyle(e).backgroundColor;if(c&&c!=="rgba(0, 0, 0, 0)"&&c!=="transparent")return c;e=e.parentElement;}return "rgba(0,0,0,.92)";}
+function pick(){var best=null,bestA=0,els=document.querySelectorAll("body *");
+for(var i=0;i<els.length;i++){var el=els[i];var cs=getComputedStyle(el);
+if(cs.display==="none"||cs.visibility==="hidden")continue;
+if(cs.overflowY!=="auto"&&cs.overflowY!=="scroll")continue;
+if(el.scrollHeight<=el.clientHeight+4)continue;
+if(!full(el))continue;
+var r=el.getBoundingClientRect(),a=r.width*r.height;if(a>bestA){bestA=a;best=el;}}
+return best;}
+function upd(){var el=pick();
+if(el!==cur){cur=el;if(el)f.style.background="linear-gradient(to top,"+bg(el)+",transparent)";}
+f.classList.toggle("on",!!el&&el.scrollTop+el.clientHeight<el.scrollHeight-8);}
+document.addEventListener("scroll",upd,true);addEventListener("resize",upd);setInterval(upd,1000);upd();
+})();
+</script>
 </body>
 </html>
